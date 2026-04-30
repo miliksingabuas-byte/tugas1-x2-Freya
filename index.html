@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67</title>
+  <style>
+    body {
+      background: black;
+      color: #00ffea;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 60px;
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+      animation: glitch 0.6s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(2px, -2px); }
+      60% { transform: translate(-1px, 1px); }
+      80% { transform: translate(1px, -1px); }
+      100% { transform: translate(0); }
+    }
+
+    .card {
+      background: #111;
+      border: 2px dashed #ff00ff;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      box-shadow: 0 0 15px #00ffff;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: rotate(1deg) scale(1.03);
+      box-shadow: 0 0 25px #ff00ff;
+    }
+
+    .card img {
+      width: 50px;
+      height: 50px;
+      float: right;
+      filter: hue-rotate(180deg) saturate(200%);
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .card h2 {
+      margin: 0 0 6px 0;
+      color: #ffff00;
+      text-shadow: 0 0 6px #ff0000;
+    }
+
+    .card p {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #00ff00;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ff00ff;
+      color: black;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      margin-right: 6px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <h1>67</h1>
+    <h2>Freya</h2>
+    
+      <h3>10-2</h3>
+        <h4>cara website berkerja </h4>
+  <div id="list">LOADING... 🧠💥</div>
+
+  <script>
+    async function loadFrameworks() {
+      var response = await fetch("https://pb-irc.artesparadox.net/api/collections/js_framework/records");
+      var data = await response.json();
+      var list = document.getElementById("list");
+
+      list.innerHTML = "";
+
+      data.items.forEach(function(fw) {
+        list.innerHTML += "<div class='card'>" +
+          "<img src='" + fw.logo + "' alt='" + fw.name + "'>" +
+          "<h2>" + fw.name + " 🤯</h2>" +
+          "<p>" + fw.description + "</p>" +
+          "<span class='badge'>AGE?? " + fw.age + "</span>" +
+          "<span class='badge'>BRAIN DMG: " + fw.complexity + "</span>" +
+          "</div>";
+      });
+    }
+
+    loadFrameworks();
+  </script>
+</body>
+</html>
